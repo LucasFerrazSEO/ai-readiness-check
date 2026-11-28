@@ -1,4 +1,4 @@
-[English](README.md) · **Português (Brasil)**
+[English](README.md) · **Português (Brasil)** · [Español](README.es.md)
 
 # ai-readiness-check
 
@@ -28,6 +28,8 @@ citação por nenhuma IA. O relatório sai em português.
 - [Perguntas frequentes](#perguntas-frequentes)
 - [Limitações](#limitações)
 - [Método e origem](#método-e-origem)
+- [Saiba mais](#saiba-mais)
+- [Repositórios relacionados](#repositórios-relacionados)
 - [Como contribuir](#como-contribuir)
 - [Autor](#autor)
 - [Licença](#licença)
@@ -200,6 +202,26 @@ REST, cache, prompts por item) foi removido. Dois pontos diferem de
 propósito: a paridade de FAQ ignora o texto dentro de `<script>`, para o
 próprio JSON-LD nunca contar como texto visível, e a rota `/md/` só passa
 quando responde como `text/markdown` ou `text/plain`.
+
+## Saiba mais
+
+Estas páginas explicam o assunto com mais profundidade.
+
+- [Auditoria de GEO com critério de medição por item](https://lucasferraz.com/blog/auditoria-tecnica-de-geo/) (artigo no lucasferraz.com): checklist técnico de auditoria de GEO com critério de aprovação por item, de robôs e render a llms.txt e schema.
+- [O que é GEO (Generative Engine Optimization)?](https://lucasferrazseo.com/glossario/geo/) (verbete do glossário da Lucas Ferraz SEO): o que é GEO, a diferença para o SEO e como medir a citação em IA.
+- [O que é llms.txt?](https://lucasferrazseo.com/glossario/llms-txt/) (verbete do glossário da Lucas Ferraz SEO): o que é o arquivo e se vale a pena ter um.
+- [Teste de visibilidade em IA](https://lucasferrazseo.com/ferramentas/teste-de-visibilidade-em-ia/) (ferramenta on-line gratuita da Lucas Ferraz SEO): dá uma nota de 0 a 100 ao site e um roteiro para ver se a IA cita a empresa.
+
+## Repositórios relacionados
+
+Outros repositórios de código aberto do mesmo autor:
+
+- [llms-txt-lint](https://github.com/LucasFerrazSEO/llms-txt-lint): CLI que valida a estrutura de um arquivo llms.txt.
+- [ai-bots-list](https://github.com/LucasFerrazSEO/ai-bots-list): Lista versionada de crawlers de IA (busca e treinamento) com verificador de robots.txt.
+- [geo-lint-action](https://github.com/LucasFerrazSEO/geo-lint-action): GitHub Action que roda verificações de GEO de código aberto nos pull requests.
+- [jsonld-graph-check](https://github.com/LucasFerrazSEO/jsonld-graph-check): CLI que valida um @graph JSON-LD: @id duplicado, referência solta, nó isolado.
+- [entity-sameas-check](https://github.com/LucasFerrazSEO/entity-sameas-check): Auditoria do sameAs de Organization e Person no JSON-LD: perfis mortos, duplicados, conferência no Wikidata.
+- [page-to-ai-markdown](https://github.com/LucasFerrazSEO/page-to-ai-markdown): CLI que transforma uma URL no markdown limpo que um crawler de IA lê sem JavaScript.
 
 ## Como contribuir
 
