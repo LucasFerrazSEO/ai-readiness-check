@@ -20,8 +20,29 @@ Criado e mantido por [Lucas Ferraz](https://lucasferraz.com), especialista em SE
 A nota é um índice próprio de prontidão técnica. Não é previsão de
 citação por nenhuma IA. O relatório sai em português.
 
+## Resumo rápido
+
+| | |
+|---|---|
+| O que é | Verificador de prontidão para IA em linha de comando, com nota técnica de 0 a 100 |
+| Para quem é | Quem audita o próprio site, compara vários sites ou roda a checagem de forma agendada ou em CI |
+| Problema que resolve | Os robôs de IA precisam ter acesso, chegar ao servidor e achar quem é a empresa antes que um assistente de IA possa citá-la |
+| O que verifica | Qualidade do `llms.txt`, robôs de IA no `robots.txt`, schema de entidade na home, meta description, sinal declarado para agentes de IA, paridade FAQ visível x FAQPage, bloco avançado com sondas de borda |
+| Entrada | Uma ou mais URLs de sites |
+| Saída | Checklist no terminal (PASS, PARCIAL, FAIL, SKIP) com nota e faixa, JSON com `--json`, código de saída 1 com `--strict` |
+| Requisitos | Python 3.9+ e a biblioteca `requests` |
+| Onde roda | Localmente, com cerca de dez pedidos por site a arquivos públicos do domínio (sem sondas de borda com `--no-probes`) |
+| Idioma do relatório | Português do Brasil |
+| Superfícies relacionadas | Google AI Mode, AI Overviews, Gemini, Perplexity, ChatGPT, Claude |
+| Limitações | As checagens de HTML usam expressões regulares só na home, sem rodar JavaScript, e a nota não prevê citação por nenhuma IA |
+| Licença | Código MIT, dados do `ai_bots.json` CC BY 4.0 |
+| Autor | [Lucas Ferraz](https://lucasferraz.com) ([ORCID](https://orcid.org/0009-0004-1265-7226)) |
+| Versão online | [Teste de visibilidade em IA](https://lucasferrazseo.com/ferramentas/teste-de-visibilidade-em-ia/) |
+| Como citar | Cite this repository (`CITATION.cff`) |
+
 ## Sumário
 
+- [Resumo rápido](#resumo-rápido)
 - [Contexto](#contexto)
 - [O que a ferramenta verifica](#o-que-a-ferramenta-verifica)
 - [Requisitos](#requisitos)

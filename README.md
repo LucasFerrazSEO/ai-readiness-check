@@ -20,8 +20,29 @@ The score is an index of our own for technical readiness. It is not a
 prediction of citation by any AI. The report is printed in Brazilian
 Portuguese.
 
+## At a glance
+
+| | |
+|---|---|
+| What it is | Command-line AI readiness checker with a 0 to 100 technical score |
+| Who it is for | Anyone who audits their own site, compares several sites or runs the check on a schedule or in CI |
+| Problem it solves | AI crawlers have to be allowed in, reach the server and find who the company is before an AI assistant can cite it |
+| What it checks | `llms.txt` quality, AI bots in `robots.txt`, entity schema on the home page, meta description, signal declared for AI agents, visible FAQ x FAQPage parity, advanced block with edge probes |
+| Input | One or more site URLs |
+| Output | Terminal checklist (PASS, PARCIAL, FAIL, SKIP) with score and band, JSON with `--json`, exit code 1 with `--strict` |
+| Requirements | Python 3.9+ and the `requests` library |
+| Runs on | Locally, with about ten requests per site to public files of the domain (no edge probes with `--no-probes`) |
+| Report language | Brazilian Portuguese |
+| Related surfaces | Google AI Mode, AI Overviews, Gemini, Perplexity, ChatGPT, Claude |
+| Limitations | HTML checks use regular expressions on the home page only, without running JavaScript, and the score does not predict citation by any AI |
+| License | Code MIT, data in `ai_bots.json` CC BY 4.0 |
+| Author | [Lucas Ferraz](https://lucasferraz.com) ([ORCID](https://orcid.org/0009-0004-1265-7226)) |
+| Online version | [AI visibility test](https://lucasferrazseo.com/ferramentas/teste-de-visibilidade-em-ia/) (in Brazilian Portuguese) |
+| How to cite | Cite this repository (`CITATION.cff`) |
+
 ## Contents
 
+- [At a glance](#at-a-glance)
 - [Background](#background)
 - [What it checks](#what-it-checks)
 - [Requirements](#requirements)
