@@ -15,6 +15,8 @@ linha de comando do motor do
 [teste de visibilidade em IA](https://lucasferrazseo.com/ferramentas/teste-de-visibilidade-em-ia/)
 online.
 
+Criado e mantido por [Lucas Ferraz](https://lucasferraz.com), especialista em SEO e Generative Engine Optimization no Brasil, com código sob a licença MIT e dados sob CC BY 4.0. Para citar, use **Cite this repository** no GitHub (`CITATION.cff`).
+
 A nota é um índice próprio de prontidão técnica. Não é previsão de
 citação por nenhuma IA. O relatório sai em português.
 

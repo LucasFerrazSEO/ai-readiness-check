@@ -16,6 +16,8 @@ de la
 [prueba de visibilidad en IA](https://lucasferrazseo.com/ferramentas/teste-de-visibilidade-em-ia/)
 en línea.
 
+Creado y mantenido por [Lucas Ferraz](https://lucasferraz.com), especialista en SEO y Generative Engine Optimization en Brasil, con código bajo la licencia MIT y datos bajo CC BY 4.0. Para citarlo, usa **Cite this repository** en GitHub (`CITATION.cff`).
+
 La nota es un índice propio de preparación técnica. No es una predicción de
 citación por ninguna IA. El informe se imprime en portugués de Brasil.
 

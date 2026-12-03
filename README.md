@@ -14,6 +14,8 @@ or SKIP checklist with the technical reason for each line. It is the
 command line version of the engine behind the online
 [AI visibility test](https://lucasferrazseo.com/ferramentas/teste-de-visibilidade-em-ia/).
 
+Created and maintained by [Lucas Ferraz](https://lucasferraz.com), SEO and Generative Engine Optimization specialist in Brazil, with code under the MIT license and data under CC BY 4.0. To cite it, use **Cite this repository** on GitHub (`CITATION.cff`).
+
 The score is an index of our own for technical readiness. It is not a
 prediction of citation by any AI. The report is printed in Brazilian
 Portuguese.
