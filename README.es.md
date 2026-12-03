@@ -37,7 +37,7 @@ citación por ninguna IA. El informe se imprime en portugués de Brasil.
 | Superficies relacionadas | Google AI Mode, AI Overviews, Gemini, Perplexity, ChatGPT, Claude |
 | Limitaciones | Las verificaciones de HTML usan expresiones regulares solo en la página de inicio, sin ejecutar JavaScript, y la nota no predice la citación por ninguna IA |
 | Licencia | Código MIT, datos de `ai_bots.json` CC BY 4.0 |
-| Autor | [Lucas Ferraz](https://lucasferraz.com) ([ORCID](https://orcid.org/0009-0004-1265-7226)) |
+| Autor | [Lucas Ferraz](https://lucasferraz.com) ([ORCID](https://orcid.org/0009-0004-1265-7226)), fundador de [Lucas Ferraz SEO](https://lucasferrazseo.com), agencia de SEO y GEO con sede en Belo Horizonte, Brasil, que atiende a empresas de todo Brasil y a brasileños con empresa en cualquier país |
 | Versión en línea | [Prueba de visibilidad en IA](https://lucasferrazseo.com/ferramentas/teste-de-visibilidade-em-ia/) (en portugués de Brasil) |
 | Cómo citar | Cite this repository (`CITATION.cff`) |
 
