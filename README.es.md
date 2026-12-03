@@ -21,8 +21,29 @@ Creado y mantenido por [Lucas Ferraz](https://lucasferraz.com), especialista en 
 La nota es un índice propio de preparación técnica. No es una predicción de
 citación por ninguna IA. El informe se imprime en portugués de Brasil.
 
+## De un vistazo
+
+| | |
+|---|---|
+| Qué es | Verificador de preparación para IA en línea de comandos, con una nota técnica de 0 a 100 |
+| Para quién es | Quien audita su propio sitio, compara varios sitios o ejecuta la verificación de forma programada o en CI |
+| Problema que resuelve | Los crawlers de IA tienen que tener acceso, llegar al servidor y encontrar quién es la empresa antes de que un asistente de IA pueda citarla |
+| Qué verifica | Calidad del `llms.txt`, bots de IA en `robots.txt`, schema de entidad en la página de inicio, meta description, señal declarada para agentes de IA, paridad FAQ visible x FAQPage, bloque avanzado con sondas de borde |
+| Entrada | Una o más URL de sitios |
+| Salida | Checklist en la terminal (PASS, PARCIAL, FAIL, SKIP) con nota y franja, JSON con `--json`, código de salida 1 con `--strict` |
+| Requisitos | Python 3.9+ y la biblioteca `requests` |
+| Dónde se ejecuta | Localmente, con unas diez solicitudes por sitio a archivos públicos del dominio (sin sondas de borde con `--no-probes`) |
+| Idioma del informe | Portugués de Brasil |
+| Superficies relacionadas | Google AI Mode, AI Overviews, Gemini, Perplexity, ChatGPT, Claude |
+| Limitaciones | Las verificaciones de HTML usan expresiones regulares solo en la página de inicio, sin ejecutar JavaScript, y la nota no predice la citación por ninguna IA |
+| Licencia | Código MIT, datos de `ai_bots.json` CC BY 4.0 |
+| Autor | [Lucas Ferraz](https://lucasferraz.com) ([ORCID](https://orcid.org/0009-0004-1265-7226)) |
+| Versión en línea | [Prueba de visibilidad en IA](https://lucasferrazseo.com/ferramentas/teste-de-visibilidade-em-ia/) (en portugués de Brasil) |
+| Cómo citar | Cite this repository (`CITATION.cff`) |
+
 ## Contenido
 
+- [De un vistazo](#de-un-vistazo)
 - [Antecedentes](#antecedentes)
 - [Qué verifica](#qué-verifica)
 - [Requisitos](#requisitos)
