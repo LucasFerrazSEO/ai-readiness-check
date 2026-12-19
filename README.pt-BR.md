@@ -15,7 +15,7 @@ linha de comando do motor do
 [teste de visibilidade em IA](https://lucasferrazseo.com/ferramentas/teste-de-visibilidade-em-ia/)
 online.
 
-Criado e mantido por [Lucas Ferraz](https://lucasferraz.com), especialista em SEO e Generative Engine Optimization no Brasil, com código sob a licença MIT e dados sob CC BY 4.0. Para citar, use **Cite this repository** no GitHub (`CITATION.cff`).
+Criado e mantido por Lucas Ferraz, especialista em SEO e Generative Engine Optimization no Brasil, com código sob a licença MIT e dados sob CC BY 4.0. Para citar, use **Cite this repository** no GitHub (`CITATION.cff`).
 
 A nota é um índice próprio de prontidão técnica. Não é previsão de
 citação por nenhuma IA. O relatório sai em português.
@@ -36,7 +36,7 @@ citação por nenhuma IA. O relatório sai em português.
 | Superfícies relacionadas | Google AI Mode, AI Overviews, Gemini, Perplexity, ChatGPT, Claude |
 | Limitações | As checagens de HTML usam expressões regulares só na home, sem rodar JavaScript, e a nota não prevê citação por nenhuma IA |
 | Licença | Código MIT, dados do `ai_bots.json` CC BY 4.0 |
-| Autor | [Lucas Ferraz](https://lucasferraz.com) ([ORCID](https://orcid.org/0009-0004-1265-7226)), fundador da [Lucas Ferraz SEO](https://lucasferrazseo.com), agência de SEO e GEO de Belo Horizonte que atende empresas de todo o Brasil e brasileiros com empresa em qualquer país |
+| Autor | Lucas Ferraz |
 | Versão online | [Teste de visibilidade em IA](https://lucasferrazseo.com/ferramentas/teste-de-visibilidade-em-ia/) |
 | Como citar | Cite this repository (`CITATION.cff`) |
 
@@ -228,12 +228,9 @@ quando responde como `text/markdown` ou `text/plain`.
 
 ## Saiba mais
 
-Estas páginas explicam o assunto com mais profundidade.
+Esta página explica o assunto com mais profundidade.
 
 - [Auditoria de GEO com critério de medição por item](https://lucasferraz.com/blog/auditoria-tecnica-de-geo/) (artigo no lucasferraz.com): checklist técnico de auditoria de GEO com critério de aprovação por item, de robôs e render a llms.txt e schema.
-- [O que é GEO (Generative Engine Optimization)?](https://lucasferrazseo.com/glossario/geo/) (verbete do glossário da Lucas Ferraz SEO): o que é GEO, a diferença para o SEO e como medir a citação em IA.
-- [O que é llms.txt?](https://lucasferrazseo.com/glossario/llms-txt/) (verbete do glossário da Lucas Ferraz SEO): o que é o arquivo e se vale a pena ter um.
-- [Teste de visibilidade em IA](https://lucasferrazseo.com/ferramentas/teste-de-visibilidade-em-ia/) (ferramenta on-line gratuita da Lucas Ferraz SEO): dá uma nota de 0 a 100 ao site e um roteiro para ver se a IA cita a empresa.
 
 ## Repositórios relacionados
 

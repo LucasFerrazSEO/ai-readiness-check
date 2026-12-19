@@ -14,7 +14,7 @@ or SKIP checklist with the technical reason for each line. It is the
 command line version of the engine behind the online
 [AI visibility test](https://lucasferrazseo.com/ferramentas/teste-de-visibilidade-em-ia/).
 
-Created and maintained by [Lucas Ferraz](https://lucasferraz.com), SEO and Generative Engine Optimization specialist in Brazil, with code under the MIT license and data under CC BY 4.0. To cite it, use **Cite this repository** on GitHub (`CITATION.cff`).
+Created and maintained by Lucas Ferraz, SEO and Generative Engine Optimization specialist in Brazil, with code under the MIT license and data under CC BY 4.0. To cite it, use **Cite this repository** on GitHub (`CITATION.cff`).
 
 The score is an index of our own for technical readiness. It is not a
 prediction of citation by any AI. The report is printed in Brazilian
@@ -36,7 +36,7 @@ Portuguese.
 | Related surfaces | Google AI Mode, AI Overviews, Gemini, Perplexity, ChatGPT, Claude |
 | Limitations | HTML checks use regular expressions on the home page only, without running JavaScript, and the score does not predict citation by any AI |
 | License | Code MIT, data in `ai_bots.json` CC BY 4.0 |
-| Author | [Lucas Ferraz](https://lucasferraz.com) ([ORCID](https://orcid.org/0009-0004-1265-7226)), founder of [Lucas Ferraz SEO](https://lucasferrazseo.com), an SEO and GEO agency based in Belo Horizonte, Brazil, that serves companies across Brazil and Brazilians with a business in any country |
+| Author | Lucas Ferraz |
 | Online version | [AI visibility test](https://lucasferrazseo.com/ferramentas/teste-de-visibilidade-em-ia/) (in Brazilian Portuguese) |
 | How to cite | Cite this repository (`CITATION.cff`) |
 
@@ -226,12 +226,9 @@ only passes when it answers as `text/markdown` or `text/plain`.
 
 ## Learn more
 
-These pages explain the subject in more depth. They are written in Brazilian Portuguese.
+This page explains the subject in more depth. It is written in Brazilian Portuguese.
 
 - [Auditoria de GEO com critério de medição por item](https://lucasferraz.com/blog/auditoria-tecnica-de-geo/) (article on lucasferraz.com): a technical GEO audit checklist with a pass criterion for each item, from bots and rendering to llms.txt and schema.
-- [O que é GEO (Generative Engine Optimization)?](https://lucasferrazseo.com/glossario/geo/) (glossary entry, Lucas Ferraz SEO): what GEO is, how it differs from SEO and how to measure AI citation.
-- [O que é llms.txt?](https://lucasferrazseo.com/glossario/llms-txt/) (glossary entry, Lucas Ferraz SEO): what the file is and whether it is worth having.
-- [Teste de visibilidade em IA](https://lucasferrazseo.com/ferramentas/teste-de-visibilidade-em-ia/) (free online tool, Lucas Ferraz SEO): scores a site from 0 to 100 and gives a script to check whether AI cites the business.
 
 ## Related repositories
 
