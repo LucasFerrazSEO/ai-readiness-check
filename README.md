@@ -223,13 +223,17 @@ verdict. Only the home page is analyzed.
 
 This is a Python port of the engine behind the online AI visibility test
 of [lucasferrazseo.com](https://lucasferrazseo.com/ferramentas/teste-de-visibilidade-em-ia/),
-with the same checks, weights and scoring rule (partial counts half the
-weight). Everything specific to WordPress or to the website (REST
-endpoint, cache, per-item prompts) was removed. Three points differ on
-purpose: blocking only training bots in `robots.txt` does not fail the
-check; the FAQ parity check ignores the text inside `<script>` tags, so
-the JSON-LD itself is never counted as visible text; and the `/md/` route
-only passes when it answers as `text/markdown` or `text/plain`.
+and the checks listed above have the same weights and scoring rule there
+(partial counts half the weight). Everything specific to WordPress or to
+the website (REST endpoint, cache, per-item prompts) was removed. Two
+points differ, so the two scores for the same site may not match:
+
+- The online tool has one more scored check, with weight 10, which this
+  script does not have: text that gives orders to AI systems, text hidden
+  from visitors and metadata made only for AI.
+- The script reads the bots from `ai_bots.json` and never fails a site for
+  blocking a bot without an official page. The online tool uses its own,
+  shorter list, in which some of those bots count.
 
 ## Learn more
 

@@ -28,10 +28,12 @@ O QUE FAZ
 
 MÉTODO
     Porte em Python do motor da ferramenta online de prontidão para IA do
-    lucasferrazseo.com, com as mesmas checagens, pesos e regra de pontuação,
-    sem nada específico de WordPress (sem endpoint REST, sem cache, sem
-    prompts). Diferença: aqui, bloquear só robô de treinamento não reprova o
-    robots.txt. A lista de robôs de IA vem de ai_bots.json, no mesmo formato
+    lucasferrazseo.com, com os mesmos pesos e regra de pontuação nas checagens
+    acima, sem nada específico de WordPress (sem endpoint REST, sem cache, sem
+    prompts). Diferenças: a ferramenta online tem uma checagem a mais (peso 10:
+    ordem para IA, texto oculto, metadado só para IA) e lista própria de robôs;
+    aqui, robô sem página oficial não reprova o robots.txt.
+    A lista de robôs de IA vem de ai_bots.json, no mesmo formato
     do repositório ai-bots-list. Rede com User-Agent identificável, timeout,
     intervalo entre requisições (--delay) e uma nova tentativa depois de 429.
 

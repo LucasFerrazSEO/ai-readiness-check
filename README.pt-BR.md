@@ -225,14 +225,18 @@ pista para investigar, não um veredito. Só a home é analisada.
 
 Esta é uma versão em Python do motor do teste de visibilidade em IA do
 [lucasferrazseo.com](https://lucasferrazseo.com/ferramentas/teste-de-visibilidade-em-ia/),
-com as mesmas checagens, pesos e regra de pontuação (parcial vale metade
-do peso). Tudo o que era específico do WordPress ou do site (endpoint
-REST, cache, prompts por item) foi removido. Três pontos diferem de
-propósito: bloquear só robô de treinamento no `robots.txt` não
-reprova; a paridade de FAQ ignora o
-texto dentro de `<script>`, para o próprio JSON-LD nunca contar como texto
-visível; e a rota `/md/` só passa
-quando responde como `text/markdown` ou `text/plain`.
+e as checagens listadas acima têm lá os mesmos pesos e a mesma regra de
+pontuação (parcial vale metade do peso). Tudo o que era específico do
+WordPress ou do site (endpoint REST, cache, prompts por item) foi
+removido. Dois pontos diferem, então as duas notas do mesmo site podem não
+bater:
+
+- A ferramenta online tem uma checagem a mais na nota, de peso 10, que este
+  script não tem: texto que dá ordem a sistemas de IA, texto escondido do
+  visitante e metadado criado só para IA.
+- O script lê os robôs do `ai_bots.json` e nunca reprova um site por
+  bloquear robô sem página oficial. A ferramenta online usa uma lista
+  própria, menor, em que alguns desses robôs contam.
 
 ## Saiba mais
 

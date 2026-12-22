@@ -230,14 +230,18 @@ veredicto. Solo se analiza la página de inicio.
 Es una adaptación a Python del motor detrás de la prueba de visibilidad en
 IA en línea de
 [lucasferrazseo.com](https://lucasferrazseo.com/ferramentas/teste-de-visibilidade-em-ia/),
-con las mismas verificaciones, pesos y regla de puntuación (parcial cuenta
-la mitad del peso). Se eliminó todo lo específico de WordPress o del sitio
-web (endpoint REST, caché, prompts por ítem). Tres puntos difieren a
-propósito: bloquear solo bots de entrenamiento en `robots.txt` no
-reprueba; la verificación de paridad de FAQ ignora el texto dentro de las
-etiquetas `<script>`, de modo que el propio JSON-LD nunca cuenta como texto
-visible; y la ruta `/md/` solo pasa cuando responde como `text/markdown` o
-`text/plain`.
+y las verificaciones listadas arriba tienen allí los mismos pesos y la
+misma regla de puntuación (parcial cuenta la mitad del peso). Se eliminó
+todo lo específico de WordPress o del sitio web (endpoint REST, caché,
+prompts por ítem). Dos puntos difieren, así que las dos notas del mismo
+sitio pueden no coincidir:
+
+- La herramienta en línea tiene una verificación más en la nota, de peso
+  10, que este script no tiene: texto que da órdenes a sistemas de IA,
+  texto oculto para el visitante y metadatos creados solo para IA.
+- El script lee los bots de `ai_bots.json` y nunca reprueba un sitio por
+  bloquear un bot sin página oficial. La herramienta en línea usa una lista
+  propia, más corta, en la que algunos de esos bots cuentan.
 
 ## Más información
 
