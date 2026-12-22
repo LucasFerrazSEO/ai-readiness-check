@@ -75,11 +75,17 @@ checks that apply.
 | Check | Weight | PASS when |
 |---|---|---|
 | `llms.txt`, graded by quality | 25 | the file answers 2xx, has at least 50 bytes, has absolute links and mentions the brand (taken from `og:site_name` or `<title>`); a short file without links, or one missing links or the brand, is PARCIAL |
-| `robots.txt` and AI bots | 30 | at least one AI bot from `ai_bots.json` is named without `Disallow: /`; FAIL if a named AI bot, or `User-agent: *` with no named exception, gets `Disallow: /`; PARCIAL if no AI bot is named or the file is missing |
+| `robots.txt` and AI bots | 30 | at least one AI bot from `ai_bots.json` is named without `Disallow: /`; FAIL if a named AI search bot, or `User-agent: *` with no named exception for one, gets `Disallow: /`; PARCIAL if no AI search bot is named or the file is missing. Blocking only training bots, robots.txt tokens such as Google-Extended, or bots without an official page never causes a FAIL |
 | Entity schema on the home page | 25 | an Organization, LocalBusiness (or listed subtype) node has `name`, `url`, `logo`/`image`, `sameAs` and `address`/`telephone`; 3 or 4 of 5 is PARCIAL |
 | Home meta description | 5 | a `meta name="description"` with 20 characters or more |
 | Signal declared for AI agents | 15 | `link rel="alternate" type="text/plain"`, `meta name="ai-content-declaration"`/`"ai-summary"` or `link rel="mcp"` on the home page (otherwise PARCIAL) |
 | Visible FAQ x FAQPage parity | 3 | every `FAQPage` question in the JSON-LD also appears in the visible text; SKIP (out of the score) when there is no `FAQPage` |
+
+**About Google.** Google says that Search, including its generative AI
+features, [does not use llms.txt files or special markup](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide).
+The points for `llms.txt` and for the signal declared for AI agents
+measure readiness for other systems that choose to read them. They say
+nothing about Google.
 
 Score bands: 75 or more is `alta` (high), 45 to 74 is `média` (medium),
 below 45 is `baixa` (low).
@@ -219,9 +225,10 @@ This is a Python port of the engine behind the online AI visibility test
 of [lucasferrazseo.com](https://lucasferrazseo.com/ferramentas/teste-de-visibilidade-em-ia/),
 with the same checks, weights and scoring rule (partial counts half the
 weight). Everything specific to WordPress or to the website (REST
-endpoint, cache, per-item prompts) was removed. Two points differ on
-purpose: the FAQ parity check ignores the text inside `<script>` tags, so
-the JSON-LD itself is never counted as visible text, and the `/md/` route
+endpoint, cache, per-item prompts) was removed. Three points differ on
+purpose: blocking only training bots in `robots.txt` does not fail the
+check; the FAQ parity check ignores the text inside `<script>` tags, so
+the JSON-LD itself is never counted as visible text; and the `/md/` route
 only passes when it answers as `text/markdown` or `text/plain`.
 
 ## Learn more

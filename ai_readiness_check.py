@@ -30,7 +30,8 @@ MÉTODO
     Porte em Python do motor da ferramenta online de prontidão para IA do
     lucasferrazseo.com, com as mesmas checagens, pesos e regra de pontuação,
     sem nada específico de WordPress (sem endpoint REST, sem cache, sem
-    prompts). A lista de robôs de IA vem de ai_bots.json, no mesmo formato
+    prompts). Diferença: aqui, bloquear só robô de treinamento não reprova o
+    robots.txt. A lista de robôs de IA vem de ai_bots.json, no mesmo formato
     do repositório ai-bots-list. Rede com User-Agent identificável, timeout,
     intervalo entre requisições (--delay) e uma nova tentativa depois de 429.
 
@@ -141,10 +142,16 @@ class Cliente:
 
 
 # ------------------------------------------------------------ utilidades
-def carrega_bots(caminho: str) -> list[str]:
+def carrega_bots(caminho: str) -> dict[str, str]:
+    """Agente em minúsculas -> "busca" (conta na nota) ou "outro".
+
+    Só conta agente de busca ou de acesso do usuário com página oficial.
+    Lista antiga, sem categoria nem papel, conta como busca."""
     with open(caminho, encoding="utf-8") as fh:
         dados = json.load(fh)
-    return [b["user_agent"].lower() for b in dados.get("bots", []) if b.get("user_agent")]
+    return {b["user_agent"].lower():
+            "busca" if b.get("categoria", "busca") == "busca" and b.get("papel") != "nao_confirmado" else "outro"
+            for b in dados.get("bots", []) if b.get("user_agent")}
 
 
 def nos_jsonld(html: str) -> list[dict]:
@@ -208,7 +215,7 @@ def checa_llms(r: dict, home_html: str) -> dict:
     return res("partial", f"/llms.txt com {tamanho} bytes, mas sem {falta}.")
 
 
-def checa_robots(r: dict, bots: list[str]) -> dict:
+def checa_robots(r: dict, bots: dict[str, str]) -> dict:
     if not (r["ok"] and 200 <= r["code"] < 400):
         return res("partial", f"/robots.txt indisponível (HTTP {r['code'] or 'sem resposta'}); "
                               "o acesso dos robôs de IA não está declarado.")
@@ -241,12 +248,19 @@ def checa_robots(r: dict, bots: list[str]) -> dict:
             if ua in bots:
                 (bloqueados if g["disallow_root"] else liberados).add(ua)
 
-    if bloqueados:
-        return res("fail", "Disallow: / para robô(s) de IA por nome: " + ", ".join(sorted(bloqueados)) + ".")
-    if estrela_bloqueada and not liberados:
-        return res("fail", "Disallow: / para User-agent: *, sem exceção nomeada para robôs de IA.")
+    # Bloquear treinamento é escolha do dono e não tira o site da busca com IA: não reprova.
+    sem_efeito = {ua for ua in bloqueados if bots[ua] != "busca"}
+    busca = bloqueados - sem_efeito
+    nota = (" Bloqueio sem efeito na nota (treinamento, outra finalidade ou agente sem página oficial): "
+            + ", ".join(sorted(sem_efeito)) + ".") if sem_efeito else ""
+    if busca:
+        return res("fail", "Disallow: / para robô(s) de busca com IA por nome: " + ", ".join(sorted(busca)) + "." + nota)
+    if estrela_bloqueada and not any(bots[ua] == "busca" for ua in liberados):
+        return res("fail", "Disallow: / para User-agent: *, sem exceção nomeada para robôs de busca com IA." + nota)
     if liberados:
-        return res("pass", f"{len(liberados)} robô(s) de IA citado(s) por nome sem Disallow: /.")
+        return res("pass", f"{len(liberados)} robô(s) de IA citado(s) por nome sem Disallow: /." + nota)
+    if sem_efeito:
+        return res("partial", "Nenhum robô de busca com IA citado por nome; o acesso depende da regra genérica." + nota)
     return res("partial", "Nenhum robô de IA citado por nome; o acesso depende da regra genérica.")
 
 

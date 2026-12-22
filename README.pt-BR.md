@@ -75,11 +75,17 @@ checagens que se aplicam.
 | Checagem | Peso | PASS quando |
 |---|---|---|
 | `llms.txt` graduado por qualidade | 25 | o arquivo responde 2xx, tem pelo menos 50 bytes, links absolutos e menciona a marca (tirada do `og:site_name` ou do `<title>`); arquivo curto sem links, ou sem links ou sem a marca, é PARCIAL |
-| `robots.txt` e robôs de IA | 30 | pelo menos um robô de IA do `ai_bots.json` citado por nome sem `Disallow: /`; FAIL se um robô de IA citado por nome, ou `User-agent: *` sem exceção nomeada, recebe `Disallow: /`; PARCIAL se nenhum robô de IA é citado ou o arquivo não existe |
+| `robots.txt` e robôs de IA | 30 | pelo menos um robô de IA do `ai_bots.json` citado por nome sem `Disallow: /`; FAIL se um robô de busca com IA citado por nome, ou `User-agent: *` sem exceção nomeada para um deles, recebe `Disallow: /`; PARCIAL se nenhum robô de busca com IA é citado ou o arquivo não existe. Bloquear só robô de treinamento, token de robots.txt como o Google-Extended ou agente sem página oficial nunca gera FAIL |
 | Schema de entidade na home | 25 | um nó Organization, LocalBusiness (ou subtipo listado) com `name`, `url`, `logo`/`image`, `sameAs` e `address`/`telephone`; 3 ou 4 de 5 é PARCIAL |
 | Meta description da home | 5 | uma `meta name="description"` com 20 caracteres ou mais |
 | Sinal declarado para agentes de IA | 15 | `link rel="alternate" type="text/plain"`, `meta name="ai-content-declaration"`/`"ai-summary"` ou `link rel="mcp"` na home (senão, PARCIAL) |
 | Paridade FAQ visível x FAQPage | 3 | toda pergunta do `FAQPage` no JSON-LD aparece também no texto visível; SKIP (fora da nota) quando não há `FAQPage` |
+
+**Sobre o Google.** O Google diz que a Busca, incluindo os recursos de IA
+generativa, [não usa arquivos llms.txt nem marcação especial](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide).
+Os pontos do `llms.txt` e do sinal declarado para agentes de IA medem a
+prontidão para outros sistemas que escolham ler esses arquivos. Não dizem
+nada sobre o Google.
 
 Faixas da nota: 75 ou mais é `alta`, de 45 a 74 é `média`, abaixo de 45
 é `baixa`.
@@ -221,9 +227,11 @@ Esta é uma versão em Python do motor do teste de visibilidade em IA do
 [lucasferrazseo.com](https://lucasferrazseo.com/ferramentas/teste-de-visibilidade-em-ia/),
 com as mesmas checagens, pesos e regra de pontuação (parcial vale metade
 do peso). Tudo o que era específico do WordPress ou do site (endpoint
-REST, cache, prompts por item) foi removido. Dois pontos diferem de
-propósito: a paridade de FAQ ignora o texto dentro de `<script>`, para o
-próprio JSON-LD nunca contar como texto visível, e a rota `/md/` só passa
+REST, cache, prompts por item) foi removido. Três pontos diferem de
+propósito: bloquear só robô de treinamento no `robots.txt` não
+reprova; a paridade de FAQ ignora o
+texto dentro de `<script>`, para o próprio JSON-LD nunca contar como texto
+visível; e a rota `/md/` só passa
 quando responde como `text/markdown` ou `text/plain`.
 
 ## Saiba mais
