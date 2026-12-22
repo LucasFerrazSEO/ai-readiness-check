@@ -225,15 +225,14 @@ This is a Python port of the engine behind the online AI visibility test
 of [lucasferrazseo.com](https://lucasferrazseo.com/ferramentas/teste-de-visibilidade-em-ia/),
 and the checks listed above have the same weights and scoring rule there
 (partial counts half the weight). Everything specific to WordPress or to
-the website (REST endpoint, cache, per-item prompts) was removed. Two
-points differ, so the two scores for the same site may not match:
+the website (REST endpoint, cache, per-item prompts) was removed. Both use
+the same list of bots. In both, blocking a bot by name fails the `robots.txt`
+check only when it is an AI search bot with an official page.
 
-- The online tool has one more scored check, with weight 10, which this
-  script does not have: text that gives orders to AI systems, text hidden
-  from visitors and metadata made only for AI.
-- The script reads the bots from `ai_bots.json` and never fails a site for
-  blocking a bot without an official page. The online tool uses its own,
-  shorter list, in which some of those bots count.
+The two scores for the same site may still not match, because the online
+tool has one more scored check, with weight 10, which this script does not
+have: text that gives orders to AI systems, text hidden from visitors and
+metadata made only for AI.
 
 ## Learn more
 

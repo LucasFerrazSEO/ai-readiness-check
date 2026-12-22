@@ -233,15 +233,14 @@ IA en línea de
 y las verificaciones listadas arriba tienen allí los mismos pesos y la
 misma regla de puntuación (parcial cuenta la mitad del peso). Se eliminó
 todo lo específico de WordPress o del sitio web (endpoint REST, caché,
-prompts por ítem). Dos puntos difieren, así que las dos notas del mismo
-sitio pueden no coincidir:
+prompts por ítem). Los dos usan la misma lista de bots. En los dos, bloquear
+un bot por su nombre solo reprueba el `robots.txt` cuando es de búsqueda
+con IA y tiene página oficial.
 
-- La herramienta en línea tiene una verificación más en la nota, de peso
-  10, que este script no tiene: texto que da órdenes a sistemas de IA,
-  texto oculto para el visitante y metadatos creados solo para IA.
-- El script lee los bots de `ai_bots.json` y nunca reprueba un sitio por
-  bloquear un bot sin página oficial. La herramienta en línea usa una lista
-  propia, más corta, en la que algunos de esos bots cuentan.
+Las dos notas del mismo sitio aún pueden no coincidir, porque la
+herramienta en línea tiene una verificación más, de peso 10, que este
+script no tiene: texto que da órdenes a sistemas de IA, texto oculto para
+el visitante y metadatos creados solo para IA.
 
 ## Más información
 
